@@ -11,16 +11,8 @@ private val firstZoomerDate = LocalDate.of(1997, 1, 1)
 private val lastZoomerDate = LocalDate.of(2012, 12, 31)
 
 //Задача 4
-fun printCustom(value: Temporal) {
-    println(formatCustom(value))
-}
-
-fun printIso(value: Temporal) {
-    println(formatIso(value))
-}
-
-private fun formatCustom(value: Temporal): String = when (value) {
-    is Instant -> formatCustom(value.atOffset(ZoneOffset.UTC))
+fun formatCustom(value: Temporal): String = when (value) {
+    is Instant -> formatCustom(value.atZone(ZoneOffset.UTC))
     is ZonedDateTime -> value.custom("dd.MM.uuuu HH:mm:ss XXX '['VV']'")
     is OffsetDateTime -> value.custom("dd.MM.uuuu HH:mm:ss XXX")
     is LocalDateTime -> value.custom("dd.MM.uuuu HH:mm:ss")
@@ -35,7 +27,7 @@ private fun formatCustom(value: Temporal): String = when (value) {
 private fun Temporal.custom(pattern: String): String =
     DateTimeFormatter.ofPattern(pattern, Locale.ROOT).format(this)
 
-private fun formatIso(value: Temporal): String {
+fun formatIso(value: Temporal): String {
     val formatter = when (value) {
         is Instant -> DateTimeFormatter.ISO_INSTANT
         is ZonedDateTime -> DateTimeFormatter.ISO_ZONED_DATE_TIME
@@ -84,8 +76,8 @@ fun main(args: Array<String>) {
         Instant.parse("2024-02-25T11:30:45Z"), YearMonth.from(date), Year.from(date),
     )
     for (value in examples) {
-        printCustom(value)
-        printIso(value)
+        println(formatCustom(value))
+        println(formatIso(value))
     }
     check(formatCustom(time) == "14:30:45")
     check(formatIso(time.atOffset(offset)) == "14:30:45+03:00")
