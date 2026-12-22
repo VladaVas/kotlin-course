@@ -1,0 +1,67 @@
+{
+  "name": "Сергей",
+  "isEmployed": true,
+  "birthDate": "1985-01-25",
+  "position": "CTO",
+  "subordinates": [
+    {
+      "name": "Алексей",
+      "isEmployed": true,
+      "birthDate": "1992-09-05",
+      "position": "PM",
+      "subordinates": [
+        {
+          "name": "Елена",
+          "isEmployed": true,
+          "birthDate": "1990-03-10",
+          "position": "TEAM_LEAD",
+          "subordinates": [
+            {
+              "name": "Анна",
+              "isEmployed": true,
+              "birthDate": "1998-04-12",
+              "position": "FRONTEND_DEV",
+              "subordinates": []
+            },
+            {
+              "name": "Олег",
+              "isEmployed": true,
+              "birthDate": "1996-08-20",
+              "position": "UX_UI",
+              "subordinates": []
+            }
+          ]
+        },
+        {
+          "name": "Дмитрий",
+          "isEmployed": true,
+          "birthDate": "1989-07-22",
+          "position": "TEAM_LEAD",
+          "subordinates": [
+            {
+              "name": "Иван",
+              "isEmployed": true,
+              "birthDate": "1995-06-15",
+              "position": "BACKEND_DEV",
+              "subordinates": []
+            },
+            {
+              "name": "Мария",
+              "isEmployed": true,
+              "birthDate": "1999-11-03",
+              "position": "QA",
+              "subordinates": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ольга",
+      "isEmployed": true,
+      "birthDate": "1994-02-18",
+      "position": "CRM",
+      "subordinates": []
+    }
+  ]
+}
